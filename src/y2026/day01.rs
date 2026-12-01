@@ -48,6 +48,6 @@ mod test {
 
     #[test]
     fn b() {
-        assert_eq!(b::b_testable(&format!("./input/{}test", DAY)), 0);
+        assert_eq!(b::b_testable(&format!("./input/{}test", DAY)), 193050);
     }
 }
