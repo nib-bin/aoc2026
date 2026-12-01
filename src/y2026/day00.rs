@@ -7,8 +7,9 @@ static DAY: &str = "day00";
 
 pub fn solve() {
     let input_path = format!("./input/{}", DAY);
-    println!("{}::a: {}", DAY, a::a_testable(&input_path));
-    println!("{}::b: {}", DAY, b::b_testable(&input_path));
+    let input = parse_input(&input_path);
+    println!("{}::a: {}", DAY, a::a_testable(&input));
+    println!("{}::b: {}", DAY, b::b_testable(&input));
 }
 
 fn parse_input(input_path: &String) -> i64 {
@@ -35,11 +36,13 @@ mod test {
     
     #[test]
     fn a() {
-        assert_eq!(a::a_testable(&format!("./input/{}test", DAY)), 0);
+        let input = 0;
+        assert_eq!(a::a_testable(&input), 0);
     }
 
     #[test]
     fn b() {
-        assert_eq!(b::b_testable(&format!("./input/{}test", DAY)), 0);
+        let input = 0;
+        assert_eq!(b::b_testable(&input), 0);
     }
 }

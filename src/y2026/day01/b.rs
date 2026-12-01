@@ -1,12 +1,10 @@
 use std::collections::HashMap;
-use super::parse_input;
 
-pub fn b_testable(input_path: &String) -> i64 {
-    let input = parse_input(input_path);
+pub fn b_testable(input: &Vec<i64>) -> i64 {
     let mut map: HashMap<i64, i64> = HashMap::new();
 
     for i in input {
-        let n = map.entry(i).or_insert(0);
+        let n = map.entry(*i).or_insert(0);
         *n += 1;
     }
     

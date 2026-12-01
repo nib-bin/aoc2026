@@ -6,9 +6,10 @@ mod b;
 static DAY: &str = "day01";
 
 pub fn solve() {
-    let input_path = format!("./input/{}", DAY);
-    println!("{}::a: {}", DAY, a::a_testable(&input_path));
-    println!("{}::b: {}", DAY, b::b_testable(&input_path));
+    let input = parse_input(&format!("./input/{}", DAY));
+    
+    println!("{}::a: {}", DAY, a::a_testable(&input));
+    println!("{}::b: {}", DAY, b::b_testable(&input));
 }
 
 fn parse_input(input_path: &String) -> Vec<i64> {
@@ -43,11 +44,13 @@ mod test {
     
     #[test]
     fn a() {
-        assert_eq!(a::a_testable(&format!("./input/{}test", DAY)), 186276);
+        let input = vec![57, 57, 55, 57, 76, 78, 57, 45, 43, 78, 43, 76, 43, 78, 57, 45, 57, 76, 43, 43, 76];
+        assert_eq!(a::a_testable(&input), 186276);
     }
 
     #[test]
     fn b() {
-        assert_eq!(b::b_testable(&format!("./input/{}test", DAY)), 193050);
+        let input = vec![57, 57, 55, 57, 76, 78, 57, 45, 43, 78, 43, 76, 43, 78, 57, 45, 57, 76, 43, 43, 76];
+        assert_eq!(b::b_testable(&input), 193050);
     }
 }
