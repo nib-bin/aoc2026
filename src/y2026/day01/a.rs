@@ -8,10 +8,7 @@ pub fn a_testable(input: &Vec<i64>) -> i64 {
         *n += 1;
     }
     
-    let mut keyvals: Vec<(i64, i64)> = Vec::new();
-    for (k, v) in map.iter() {
-        keyvals.push((*k, *v));
-    }
+    let mut keyvals: Vec<_> = map.iter().collect();
 
     keyvals.sort_by(|a, b| b.1.cmp(&a.1));
 
