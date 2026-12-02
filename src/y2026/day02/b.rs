@@ -50,5 +50,5 @@ pub fn b_testable(input: &String) -> i64 {
         total += (os-1) * length;
     }
 
-    total as i64
+    total
 }

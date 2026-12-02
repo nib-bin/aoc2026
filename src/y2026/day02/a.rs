@@ -13,11 +13,11 @@ pub fn a_testable(input: &String) -> i64 {
         } else if next == current {
             total += waypoints.len() as i64;
         } else {
-            total += (waypoints.len()as i64 - current) + next;
+            total += (waypoints.len() as i64 - current) + next;
         }
 
         current_char = ch;
     }
 
-    total as i64
+    total
 }
