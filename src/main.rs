@@ -4,10 +4,12 @@ mod y2026 {
     pub mod day00;
     pub mod day01;
     pub mod day02;
+    pub mod day03;
 }
 
 fn main() {
     y2026::day00::solve();
     y2026::day01::solve();
     y2026::day02::solve();
+    y2026::day03::solve();
 }
