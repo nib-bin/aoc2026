@@ -58,7 +58,22 @@ mod test {
 
     #[test]
     fn b() {
-        let input = vec![];
-        assert_eq!(b::b_testable(&input), 0);
+        let input = vec![
+            "rro??".to_string(),
+            "?g".to_string(),
+            "?g???".to_string(),
+            "??r?????".to_string(),
+            "??g?".to_string(),
+            "??".to_string(),
+            "yy?v?o".to_string(),
+            "???v".to_string(),
+            "b?g??".to_string(),
+            "?y??v?or".to_string(),
+            "????r?o".to_string(),
+            "??".to_string(),
+            "?????".to_string(),
+            "?r??v?r".to_string(),
+        ];
+        assert_eq!(b::b_testable(&input), 16);
     }
 }
