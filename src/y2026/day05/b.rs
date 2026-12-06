@@ -8,10 +8,8 @@ fn press_b(buttons: &Vec<Button>, value: i64, values: &mut HashSet<i64>) {
 
         b.press(&mut v);
 
-        if v.to_string().len() <= 4 {
-            if values.insert(v) {
-                press_b(buttons, v, values);
-            }
+        if v.to_string().len() <= 4 && values.insert(v) {
+            press_b(buttons, v, values);
         }
     }
 }
