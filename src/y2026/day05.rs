@@ -28,7 +28,6 @@ impl Button {
             },
             Button::DivideFloor(n) => {
                 *value /= n;
-
             },
             Button::Replace(this, with) => {
                 let s = value.to_string().replace(&this.to_string(), &with.to_string());
@@ -44,7 +43,6 @@ impl Button {
                 if s.is_empty() {
                     *value = 0;
                 } else {
-
                     *value = s.parse::<i64>().unwrap();
                 }
             },
@@ -56,7 +54,7 @@ pub fn solve() {
     let input_path = format!("./input/{}", DAY);
     let input = parse_input(&input_path);
     println!("{}::a: {}", DAY, a::a_testable(&input));
-    println!("{}::b: {}", DAY, b::b_testable(&(input.len() as i64)));
+    println!("{}::b: {}", DAY, b::b_testable(&input));
 }
 
 fn parse_input(input_path: &String) -> Vec<Button> {
@@ -138,7 +136,14 @@ mod test {
 
     #[test]
     fn b() {
-        let input = 0;
-        assert_eq!(b::b_testable(&input), 0);
+        let mut input = Vec::new();
+        input.push(Button::Append(9));
+        input.push(Button::Multiply(9));
+        input.push(Button::DivideFloor(2));
+        input.push(Button::Replace(1,9));
+        input.push(Button::Octal);
+        input.push(Button::BackSpace);
+
+        assert_eq!(b::b_testable(&input), 35332647);
     }
 }
