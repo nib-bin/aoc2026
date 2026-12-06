@@ -1,11 +1,9 @@
-use std::collections::HashSet;
-
 extern crate helpf;
 
 mod a;
 mod b;
 
-static DAY: &str = "day06";
+static DAY: &str = "day05";
 
 #[derive(Debug)]
 enum Button {
@@ -37,7 +35,7 @@ impl Button {
                 *value = s.parse::<i64>().unwrap();
             },
             Button::Octal => {
-                // TODO: Convert input value from base 10 to base 8
+                *value = format!("{:o}", value).parse::<i64>().unwrap();
             },
             Button::BackSpace => {
                 let mut s = value.to_string();
