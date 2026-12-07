@@ -8,3 +8,4 @@ lto = "fat"
 
 [dependencies]
 helpf = { path = "../helpf/"}
+num = "0.4.3"

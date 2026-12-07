@@ -5,16 +5,19 @@ mod b;
 
 static DAY: &str = "day07";
 
+#[derive(Debug, Clone)]
 struct Coordinates {
     x: i64,
     y: i64,
 }
 
+#[derive(Debug, Clone)]
 struct Location {
     id: String,
     position: Coordinates
 }
 
+#[derive(Debug, Clone)]
 enum Instruction {
     Position(Location),                         // A is at Coordinates
     DistanceFrom(String, (i64, i64), String),   // A is dist_x, dist_y from B
@@ -24,8 +27,8 @@ enum Instruction {
 pub fn solve() {
     let input_path = format!("./input/{}", DAY);
     let input = parse_input(&input_path);
-    println!("{}::a: {}", DAY, a::a_testable(&input));
-    println!("{}::b: {}", DAY, b::b_testable(&input));
+    println!("{}::a: {:?}", DAY, a::a_testable(&input));
+    println!("{}::b: {:?}", DAY, b::b_testable(&input));
 }
 
 fn parse_input(input_path: &String) -> Vec<Instruction> {
@@ -81,13 +84,22 @@ mod test {
     
     #[test]
     fn a() {
-        let input: Vec<Instruction> = vec![];
-        assert_eq!(a::a_testable(&input), 0);
+        let input: Vec<Instruction> = vec![
+            Instruction::Position(Location { id: "A".to_string(), position: Coordinates {x:10605,y:13707}}),
+            Instruction::DistanceFrom("B".to_string(), (17, -161), "A".to_string()),
+            Instruction::DistanceFrom("C".to_string(), (-91, 60), "D".to_string()),
+            Instruction::Position(Location { id: "E".to_string(), position: Coordinates {x:10379,y:13888}}),
+            Instruction::DistanceFrom("G".to_string(), (0, -0), "H".to_string()),
+            Instruction::Between("SHOVEL".to_string(), "F".to_string(), "C".to_string()),
+            Instruction::Position(Location { id: "F".to_string(), position: Coordinates {x:9960,y:13817}}),
+            Instruction::Between("D".to_string(), "E".to_string(), "B".to_string()),
+        ];
+        assert_eq!(a::a_testable(&input), (10185, 13797));
     }
 
     #[test]
     fn b() {
         let input: Vec<Instruction> = vec![];
-        assert_eq!(b::b_testable(&input), 0);
+        assert_eq!(b::b_testable(&input), (0,0));
     }
 }
