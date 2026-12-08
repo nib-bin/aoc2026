@@ -11,4 +11,5 @@ fn main() {
     y2026::day05::solve();
     y2026::day06::solve();
     y2026::day07::solve();
+    y2026::day08::solve();
 }
